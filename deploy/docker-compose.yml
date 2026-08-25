@@ -1,0 +1,6 @@
+services:
+  released:
+    build: ..
+    ports: ["8088:8088"]
+    environment:
+      RELEASE_ADDR: ":8088"
