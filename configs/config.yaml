@@ -1,0 +1,10 @@
+server:
+  address: ":8088"
+  read_timeout: 10s
+  write_timeout: 10s
+  shutdown_timeout: 15s
+logging:
+  level: info
+deployment:
+  worker_interval: 2s
+  default_observation_seconds: 1
