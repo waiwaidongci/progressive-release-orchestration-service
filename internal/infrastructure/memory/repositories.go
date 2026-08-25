@@ -12,7 +12,7 @@ func (r ServiceRepo) Save(c context.Context, x release.Service) error { return r
 func (r ServiceRepo) Get(c context.Context, id string) (release.Service, error) {
 	x, err := r.S.GetService(c, id)
 	if err != nil {
-		return x, fmt.Errorf("get service: %v", err)
+		return x, fmt.Errorf("get service: %w", err)
 	}
 	return x, nil
 }
@@ -24,7 +24,7 @@ func (r VersionRepo) Save(c context.Context, x release.Version) error { return r
 func (r VersionRepo) Get(c context.Context, id string) (release.Version, error) {
 	x, err := r.S.GetVersion(c, id)
 	if err != nil {
-		return x, fmt.Errorf("get version: %v", err)
+		return x, fmt.Errorf("get version: %w", err)
 	}
 	return x, nil
 }
@@ -38,7 +38,7 @@ func (r ReleaseRepo) Save(c context.Context, x release.Release) error { return r
 func (r ReleaseRepo) Get(c context.Context, id string) (release.Release, error) {
 	x, err := r.S.GetRelease(c, id)
 	if err != nil {
-		return x, fmt.Errorf("get release: %v", err)
+		return x, fmt.Errorf("get release: %w", err)
 	}
 	return x, nil
 }

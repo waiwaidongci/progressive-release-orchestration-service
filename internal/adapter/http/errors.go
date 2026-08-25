@@ -1,17 +1,18 @@
 package httpadapter
 
 import (
+	"errors"
 	"github.com/waiwaidongci/progressive-release-orchestration-service/internal/domain/release"
 	"net/http"
 )
 
 func statusFor(err error) int {
-	switch err {
-	case release.ErrNotFound:
+	switch {
+	case errors.Is(err, release.ErrNotFound):
 		return http.StatusNotFound
-	case release.ErrInvalid:
+	case errors.Is(err, release.ErrInvalid):
 		return http.StatusBadRequest
-	case release.ErrConflict, release.ErrGateFailed:
+	case errors.Is(err, release.ErrConflict), errors.Is(err, release.ErrGateFailed):
 		return http.StatusConflict
 	default:
 		return http.StatusInternalServerError

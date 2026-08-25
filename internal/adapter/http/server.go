@@ -93,7 +93,7 @@ func (s *Server) serviceSub(w http.ResponseWriter, r *http.Request) {
 		}
 		out, e := s.app.GetService(r.Context(), sid)
 		if e != nil {
-			writeError(w, 404, e)
+			writeError(w, statusFor(e), e)
 			return
 		}
 		writeJSON(w, 200, out)
@@ -106,7 +106,7 @@ func (s *Server) serviceSub(w http.ResponseWriter, r *http.Request) {
 	if len(parts) == 6 && r.Method == "GET" {
 		out, e := s.app.ListVersions(r.Context(), sid)
 		if e != nil {
-			writeError(w, 500, e)
+			writeError(w, statusFor(e), e)
 			return
 		}
 		writeJSON(w, 200, map[string]any{"items": out})
@@ -147,7 +147,7 @@ func (s *Server) releases(w http.ResponseWriter, r *http.Request) {
 		f := release.ParseFilter(map[string]string{"environment": r.URL.Query().Get("environment"), "status": r.URL.Query().Get("status"), "service_id": r.URL.Query().Get("service_id"), "strategy": r.URL.Query().Get("strategy")})
 		out, e := s.app.ListReleases(r.Context(), f)
 		if e != nil {
-			writeError(w, 500, e)
+			writeError(w, statusFor(e), e)
 			return
 		}
 		writeJSON(w, 200, map[string]any{"items": out})
@@ -204,11 +204,7 @@ func (s *Server) releaseSub(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if e != nil {
-		status := 409
-		if e == release.ErrNotFound {
-			status = 404
-		}
-		writeError(w, status, e)
+		writeError(w, statusFor(e), e)
 		return
 	}
 	writeJSON(w, 200, out)
@@ -216,7 +212,7 @@ func (s *Server) releaseSub(w http.ResponseWriter, r *http.Request) {
 func (s *Server) detail(w http.ResponseWriter, r *http.Request, id string) {
 	x, e := s.app.GetRelease(r.Context(), id)
 	if e != nil {
-		writeError(w, 404, e)
+		writeError(w, statusFor(e), e)
 		return
 	}
 	b, _ := s.app.Batches(r.Context(), id)
