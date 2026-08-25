@@ -18,10 +18,10 @@ func (c *Checker) Check(ctx context.Context, request Request) error {
 	}
 	target, err := c.provider.Load(ctx, request.ServiceID, request.VersionID)
 	if err != nil {
-		return fmt.Errorf("load release target: %v", err)
+		return fmt.Errorf("load release target: %w", err)
 	}
 	if err := c.rules.Evaluate(target, request); err != nil {
-		return fmt.Errorf("evaluate release target: %v", err)
+		return fmt.Errorf("evaluate release target: %w", err)
 	}
 	return nil
 }

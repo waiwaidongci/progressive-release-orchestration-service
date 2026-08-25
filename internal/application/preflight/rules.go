@@ -20,16 +20,16 @@ type RuleSet struct{}
 
 func (RuleSet) Evaluate(target Target, request Request) error {
 	if target.Service.ID == "" || target.Version.ID == "" {
-		return fmt.Errorf("preflight target: %v", release.ErrNotFound)
+		return fmt.Errorf("preflight target: %w", release.ErrNotFound)
 	}
 	if target.Version.ServiceID != target.Service.ID || target.Service.ID != request.ServiceID {
-		return fmt.Errorf("preflight ownership: %v", release.ErrInvalid)
+		return fmt.Errorf("preflight ownership: %w", release.ErrInvalid)
 	}
 	if target.Version.ID != request.VersionID {
-		return fmt.Errorf("preflight version: %v", release.ErrNotFound)
+		return fmt.Errorf("preflight version: %w", release.ErrNotFound)
 	}
 	if request.Environment == "production" && request.Strategy == release.StrategyBlueGreen {
-		return fmt.Errorf("production all-at-once: %v", ErrPolicyConflict)
+		return fmt.Errorf("production all-at-once: %w", ErrPolicyConflict)
 	}
 	return nil
 }

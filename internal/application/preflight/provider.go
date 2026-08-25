@@ -21,7 +21,7 @@ type ProviderFunc func(context.Context, string, string) (Target, error)
 func (f ProviderFunc) Load(ctx context.Context, serviceID, versionID string) (Target, error) {
 	target, err := f(ctx, serviceID, versionID)
 	if err != nil {
-		return Target{}, fmt.Errorf("provider load: %v", err)
+		return Target{}, fmt.Errorf("provider load: %w", err)
 	}
 	return target, nil
 }
