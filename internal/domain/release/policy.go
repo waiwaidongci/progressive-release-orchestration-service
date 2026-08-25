@@ -49,6 +49,7 @@ func NewBatchPlan(strategy Strategy, custom []int) BatchPlan {
 	if len(p) == 0 {
 		p = DefaultBatches(strategy)
 	}
+	p = append([]int(nil), p...)
 	return BatchPlan{Percentages: p, Observation: time.Second}
 }
 func (p BatchPlan) Validate() error {
@@ -64,7 +65,11 @@ func (p BatchPlan) Validate() error {
 	}
 	return nil
 }
-func (p BatchPlan) Sorted() []int { sort.Ints(p.Percentages); return p.Percentages }
+func (p BatchPlan) Sorted() []int {
+	out := append([]int(nil), p.Percentages...)
+	sort.Ints(out)
+	return out
+}
 
 type Window struct{ Start, End time.Time }
 

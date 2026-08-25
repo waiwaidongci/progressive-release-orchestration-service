@@ -213,5 +213,9 @@ func DefaultBatches(strategy Strategy) []int {
 	}
 }
 func CloneRelease(r Release) Release {
-	return r
+	out := r
+	if r.BatchPercentages != nil {
+		out.BatchPercentages = append([]int(nil), r.BatchPercentages...)
+	}
+	return out
 }

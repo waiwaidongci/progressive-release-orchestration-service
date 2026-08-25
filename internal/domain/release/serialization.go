@@ -15,7 +15,10 @@ type ReleaseDocument struct {
 }
 
 func ToDocument(r Release) ReleaseDocument {
-	d := ReleaseDocument{ID: r.ID, ServiceID: r.ServiceID, VersionID: r.VersionID, Environment: r.Environment, Strategy: string(r.Strategy), Status: string(r.Status), CurrentBatch: r.CurrentBatch, BatchPercentages: r.BatchPercentages}
+	d := ReleaseDocument{ID: r.ID, ServiceID: r.ServiceID, VersionID: r.VersionID, Environment: r.Environment, Strategy: string(r.Strategy), Status: string(r.Status), CurrentBatch: r.CurrentBatch}
+	if r.BatchPercentages != nil {
+		d.BatchPercentages = append([]int(nil), r.BatchPercentages...)
+	}
 	if r.CreatedAt != nil {
 		d.CreatedAt = r.CreatedAt.Format(time.RFC3339)
 	}
@@ -30,7 +33,10 @@ func FromDocument(d ReleaseDocument) (Release, error) {
 		}
 		t = &x
 	}
-	r := Release{ID: d.ID, ServiceID: d.ServiceID, VersionID: d.VersionID, Environment: d.Environment, Strategy: NormalizeStrategy(d.Strategy), Status: NormalizeStatus(d.Status), CurrentBatch: d.CurrentBatch, BatchPercentages: d.BatchPercentages, CreatedAt: t}
+	r := Release{ID: d.ID, ServiceID: d.ServiceID, VersionID: d.VersionID, Environment: d.Environment, Strategy: NormalizeStrategy(d.Strategy), Status: NormalizeStatus(d.Status), CurrentBatch: d.CurrentBatch, CreatedAt: t}
+	if d.BatchPercentages != nil {
+		r.BatchPercentages = append([]int(nil), d.BatchPercentages...)
+	}
 	if e := r.Validate(); e != nil {
 		return Release{}, e
 	}
