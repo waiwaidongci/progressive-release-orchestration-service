@@ -1,0 +1,9 @@
+CREATE TABLE services (id TEXT PRIMARY KEY, name TEXT NOT NULL UNIQUE, description TEXT NOT NULL DEFAULT '', created_at TIMESTAMPTZ NOT NULL, updated_at TIMESTAMPTZ NOT NULL);
+CREATE TABLE versions (id TEXT PRIMARY KEY, service_id TEXT NOT NULL REFERENCES services(id), version TEXT NOT NULL, artifact TEXT NOT NULL, metadata JSONB NOT NULL DEFAULT '{}', created_at TIMESTAMPTZ NOT NULL, UNIQUE(service_id, version));
+CREATE TABLE releases (id TEXT PRIMARY KEY, service_id TEXT NOT NULL REFERENCES services(id), version_id TEXT NOT NULL REFERENCES versions(id), environment TEXT NOT NULL, strategy TEXT NOT NULL, status TEXT NOT NULL, current_batch INTEGER NOT NULL DEFAULT 0, created_at TIMESTAMPTZ NOT NULL, started_at TIMESTAMPTZ, finished_at TIMESTAMPTZ, failure_reason TEXT NOT NULL DEFAULT '');
+CREATE TABLE release_batches (id TEXT PRIMARY KEY, release_id TEXT NOT NULL REFERENCES releases(id), sequence INTEGER NOT NULL, percentage INTEGER NOT NULL, status TEXT NOT NULL, started_at TIMESTAMPTZ, completed_at TIMESTAMPTZ, UNIQUE(release_id, sequence));
+CREATE TABLE health_gates (id TEXT PRIMARY KEY, release_id TEXT NOT NULL REFERENCES releases(id), name TEXT NOT NULL, metric TEXT NOT NULL, threshold DOUBLE PRECISION NOT NULL, operator TEXT NOT NULL, required BOOLEAN NOT NULL DEFAULT TRUE, passed BOOLEAN NOT NULL DEFAULT FALSE, evaluated_at TIMESTAMPTZ);
+CREATE TABLE rollback_policies (id TEXT PRIMARY KEY, release_id TEXT NOT NULL REFERENCES releases(id), automatic BOOLEAN NOT NULL DEFAULT TRUE, max_failures INTEGER NOT NULL DEFAULT 1, previous_version_id TEXT);
+CREATE TABLE release_events (id TEXT PRIMARY KEY, release_id TEXT NOT NULL REFERENCES releases(id), type TEXT NOT NULL, message TEXT NOT NULL, payload JSONB NOT NULL DEFAULT '{}', created_at TIMESTAMPTZ NOT NULL);
+CREATE INDEX releases_env_status_idx ON releases(environment, status);
+CREATE INDEX release_events_release_created_idx ON release_events(release_id, created_at);
