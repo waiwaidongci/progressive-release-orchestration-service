@@ -1,0 +1,10 @@
+openapi: 3.0.3
+info:
+  title: Release Orchestrator API
+  version: 1.0.0
+paths:
+  /api/v1/services: {get: {summary: List services}, post: {summary: Create service}}
+  /api/v1/releases: {get: {summary: List releases}, post: {summary: Create release}}
+  /api/v1/releases/{id}: {get: {summary: Get release}}
+  /healthz: {get: {summary: Liveness}}
+  /readyz: {get: {summary: Readiness}}
